@@ -10,6 +10,7 @@ dependencies:
 dev-dependencies: dependencies
 	@echo "Installing development dependencies..."
 	@go install github.com/air-verse/air@latest
+	@go install github.com/templui/templui/cmd/templui@latest
 	@echo "Development dependencies installed successfully"
 
 # Install Tailwind CSS based on machine architecture and OS
