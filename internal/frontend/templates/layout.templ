@@ -2,7 +2,7 @@ package templates
 
 import (
   modules "github.com/brunofjesus/raspberry-bookshelf/internal/frontend/templates/modules"
-	"github.com/brunofjesus/raspberry-bookshelf/internal/frontend/templates/components/dialog"
+	"github.com/brunofjesus/raspberry-bookshelf/internal/frontend/templates/components"
 )
 
 templ themeSwitcherScript() {
@@ -37,7 +37,7 @@ templ header(title string) {
 		<script src="/static/js/alpine.min.js" defer ></script>
 		<link rel="stylesheet" href="/static/css/output.css"/>
 		@themeSwitcherScript()
-    @dialog.Script()
+    @components.Scripts()
 	</head>
 }
 

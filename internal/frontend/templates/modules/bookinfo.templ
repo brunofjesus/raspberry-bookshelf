@@ -6,9 +6,9 @@ import "github.com/brunofjesus/raspberry-bookshelf/internal/frontend/templates/c
 import "github.com/brunofjesus/raspberry-bookshelf/internal/frontend/templates/components/icon"
 
 templ BookInfo(b *entities.Book) {
-	// Dialog defined separately
 	@dialog.Dialog(dialog.Props{
-		ID: "dialog",
+		ID:          "book-dialog",
+		DefaultOpen: true,
 	}) {
 		@dialog.Content(dialog.ContentProps{
 			Class: "max-w-md",
@@ -35,12 +35,11 @@ templ BookInfo(b *entities.Book) {
           @icon.Download()
 					Download
 				}
-				@dialog.Close() {
-					@button.Button(button.Props{
-            Variant: button.VariantSecondary,
-          }) {
-						Close
-					}
+				@button.Button(button.Props{
+					Variant:    button.VariantSecondary,
+					Attributes: dialog.Close(ctx),
+				}) {
+					Close
 				}
 			}
 		}
