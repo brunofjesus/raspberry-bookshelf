@@ -1,17 +1,9 @@
-# Install dependencies
+# Install dependencies (Go tools are pinned in go.mod)
 .PHONY: dependencies
 dependencies:
 	@echo "Installing dependencies..."
-	@go install github.com/a-h/templ/cmd/templ@latest
 	@make dependency-tailwind
 	@echo "Dependencies installed successfully"
-
-.PHONY: dev-dependencies
-dev-dependencies: dependencies
-	@echo "Installing development dependencies..."
-	@go install github.com/air-verse/air@latest
-	@go install github.com/templui/templui/cmd/templui@latest
-	@echo "Development dependencies installed successfully"
 
 # Install Tailwind CSS based on machine architecture and OS
 .PHONY: dependency-tailwind
@@ -48,7 +40,7 @@ tailwind-clean:
 # Run the application with hot reload using air
 .PHONY: air
 air:
-	air
+	@go tool air
 
 # Run the application with hot reload using air
 .PHONY: dev
@@ -65,11 +57,11 @@ tailwind-build:
 
 .PHONY: templ-watch
 templ-watch:
-	@templ generate --watch
+	@go tool templ generate --watch
 
 .PHONY: templ-generate
 templ-generate:
-	@templ generate
+	@go tool templ generate
 	
 # Build Docker image
 .PHONY: docker-build

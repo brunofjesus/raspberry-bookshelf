@@ -9,27 +9,14 @@ templ Books(books []entities.Book) {
       @book(b)
     }
   </div>
-  <div id="dialog"></div>
-  <script>
-    document.addEventListener('htmx:afterRequest', function(evt) {
-      console.log("afterRequest", evt)
-      if (evt.detail.xhr.status != 200) {
-        console.log("Ignoring status != 200")
-        return
-      }
-      if (evt.detail.target.id == "dialog") {
-        console.log("Opening dialog");
-        window.tui.dialog.open("dialog");
-      }
-    })
-  </script>
+  <div id="dialog-slot"></div>
 }
 
 templ book(book entities.Book) {
   <a 
   class="book-item flex flex-col items-center" 
-  hx-target="#dialog"
-  hx-swap="outerHTML"
+  hx-target="#dialog-slot"
+  hx-swap="innerHTML"
   hx-get={fmt.Sprintf("/module/book/%s", book.ID)}>
     <img src={book.Cover} alt={book.Title} class="book-cover"></img>
     <h3 class="book-title text-sm text-center mt-2 px-1 line-clamp-2">{book.Title}</h3>
