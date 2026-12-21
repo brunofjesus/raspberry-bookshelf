@@ -5,6 +5,7 @@ import (
 	"encoding/xml"
 	"log/slog"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/brunofjesus/raspberry-bookshelf/internal/entities"
@@ -35,7 +36,7 @@ type BookshelfItem struct {
 
 // IsLocked checks if the item is locked (i.e., does not have a PDF link).
 func (i *BookshelfItem) IsLocked() bool {
-	return i.PDF == ""
+	return strings.TrimSpace(i.PDF) == ""
 }
 
 // ToBookEntity converts a BookshelfItem to an entities.Book.
@@ -92,17 +93,11 @@ func (m *MagPiAPI) GetBooks(ctx context.Context) ([]entities.Book, error) {
 	bookCh := make(chan entities.Book, 1)
 
 	go func() {
-		for _, item := range magPiXML.MagPi {
-			item.Category = "MagPI"
-			magzCh <- item.ToBookEntity()
-		}
+		sendUnlockedBooks("MagPI", magPiXML.MagPi, magzCh)
 		close(magzCh)
 	}()
 	go func() {
-		for _, item := range magPiXML.Books {
-			item.Category = "Book"
-			bookCh <- item.ToBookEntity()
-		}
+		sendUnlockedBooks("Book", magPiXML.Books, bookCh)
 		close(bookCh)
 	}()
 
@@ -126,4 +121,15 @@ func (m *MagPiAPI) GetBooks(ctx context.Context) ([]entities.Book, error) {
 	}
 
 	return result, nil
+}
+
+func sendUnlockedBooks(category string, items []BookshelfItem, ch chan<- entities.Book) {
+	for _, item := range items {
+		if item.IsLocked() {
+			continue
+		}
+		item.Category = category
+
+		ch <- item.ToBookEntity()
+	}
 }
