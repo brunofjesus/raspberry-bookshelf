@@ -1,16 +1,13 @@
 module github.com/brunofjesus/raspberry-bookshelf
 
-go 1.26.2
+go 1.27
 
 require (
-	github.com/Oudwins/tailwind-merge-go v0.2.2
-	github.com/go-chi/chi/v5 v5.5.0
-	golang.org/x/sync v0.25.0
-)
-
-require (
+	github.com/Oudwins/tailwind-merge-go v0.2.3
 	github.com/a-h/templ v0.3.1118
+	github.com/go-chi/chi/v5 v5.5.0
 	github.com/stretchr/testify v1.12.1
+	golang.org/x/sync v0.25.0
 )
 
 require (
